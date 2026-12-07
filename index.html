@@ -1,245 +1,171 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بشير لصيانة الأجهزة الإلكترونية</title>
-    
-    <style>
-        * {
-            box-sizing: border-box;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Bashir Electronic</title>
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+    "use strict";
+
+    var userAgent = String(navigator.userAgent || "");
+    var match = userAgent.match(/PlayStation\s+4[\/ ](\d{1,2}\.\d{2})\b/i);
+    var fwVersion = match ? match[1] : "غير معروف";
+
+    var routes = {
+        "9.00":  { cache: "cache900.html",       script: "900/alert.js",             module: true  },
+        "9.03":  { cache: "cache900.html",       script: "900/alert.js",             module: true  },
+        "9.04":  { cache: "cache900.html",       script: "900/alert.js",             module: true  },
+        "9.50":  { cache: "cache900.html",       script: "900/alert.js",             module: true  },
+        "9.51":  { cache: "cache900.html",       script: "900/alert.js",             module: true  },
+        "9.60":  { cache: "cache900.html",       script: "900/alert.js",             module: true  },
+
+        "10.00": { cache: "cachecss.html",       script: "css/main.js",              module: false, startJb: true },
+        "10.01": { cache: "cachecss.html",       script: "css/main.js",              module: false, startJb: true },
+        "10.50": { cache: "cachecss.html",       script: "css/main.js",              module: false, startJb: true },
+        "11.00": { cache: "cachecss.html",       script: "css/main.js",              module: false, startJb: true },
+        "11.02": { cache: "cachecss.html",       script: "css/main.js",              module: false, startJb: true },
+
+        "11.50": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "11.52": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+
+        "12.00": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "12.02": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "12.50": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "12.52": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "13.00": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "13.02": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "13.04": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "13.50": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "13.52": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "14.00": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+        "14.02": { cache: "cacheafterglow.html", page: "bashir/host.html" },
+    };
+
+    function setMessageClass(element, status) {
+        if (!element) return;
+        element.classList.remove("msg-success", "msg-failure", "msg-progress");
+        element.classList.add("msg-" + status);
+    }
+
+    window.setStatusMessage = function (message, status) {
+        var element = document.getElementById("msgs");
+        if (!element) {
+            window.__pendingBashirStatus = { message: message, status: status || "progress" };
+            return;
+        }
+        element.textContent = String(message == null ? "" : message);
+        setMessageClass(element, status === "success" || status === "failure" ? status : "progress");
+    };
+
+    function classifyMessage() {
+        var element = document.getElementById("msgs");
+        if (!element) return;
+        var message = element.textContent || "";
+        var status = "progress";
+        if (/(فشل|خطأ|تعذر|غير مدعوم|لا يدعم|unsupported|error|failed)/i.test(message)) {
+            status = "failure";
+        } else if (/(نجاح|بنجاح|بالفعل|تم تحميل|تم تثبيت|success|loaded)/i.test(message)) {
+            status = "success";
+        }
+        setMessageClass(element, status);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var badge = document.getElementById("fwBadge");
+        var versionElement = document.getElementById("fwVersion");
+        if (versionElement) versionElement.textContent = fwVersion;
+        if (badge) badge.classList.add("show");
+
+        if (window.__pendingBashirStatus) {
+            var pending = window.__pendingBashirStatus;
+            window.__pendingBashirStatus = null;
+            window.setStatusMessage(pending.message, pending.status);
         }
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: -webkit-linear-gradient(top, rgba(6,9,15,.45), rgba(6,9,15,.78)), url('img.jpg') center center / cover fixed no-repeat;
-            background: linear-gradient(180deg, rgba(6,9,15,.45), rgba(6,9,15,.78)), url('img.jpg') center center / cover fixed no-repeat;
-            background-color: #0b0e14;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        var messageElement = document.getElementById("msgs");
+        if (messageElement && window.MutationObserver) {
+            var observer = new MutationObserver(classifyMessage);
+            observer.observe(messageElement, { childList: true, characterData: true, subtree: true });
         }
+        classifyMessage();
+    });
 
-        .container {
-            width: 100%;
-            max-width: 550px;
-            padding: 30px 20px;
-            text-align: center;
-        }
+    function onScriptError() {
+        window.setStatusMessage("تعذر تحميل ملف التشغيل المحلي. تحقق من تثبيت الكاش ثم أعد فتح المتصفح.", "failure");
+    }
 
-        h1.logo-text {
-            font-size: 2.8rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #00f2fe;
-            text-shadow: 0 0 15px rgba(0, 242, 254, 0.8), 0 0 30px rgba(0, 242, 254, 0.4);
-            margin-bottom: 5px;
-            margin-top: 0;
+    function loadRoute(route) {
+        var script = document.createElement("script");
+        if (route.module) script.type = "module";
+        script.src = route.script;
+        script.onerror = onScriptError;
+        if (route.startJb) {
+            script.onload = function () {
+                window.setTimeout(function () {
+                    if (typeof doJb === "function") doJb();
+                    else onScriptError();
+                }, 500);
+            };
         }
+        document.head.appendChild(script);
+    }
 
-        .subtitle {
-            font-size: 0.95rem;
-            color: #e2e8f0;
-            margin-bottom: 30px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-        }
+    if (!match) {
+        document.addEventListener("DOMContentLoaded", function () {
+            window.setStatusMessage(" هذه الصفحة مخصصة لأجهزة PS4. من 6.72 الى 14.02. ", "failure");
+        });
+        return;
+    }
 
-        .status-screen {
-            background: rgba(0, 140, 180, 0.25);
-            border: 2px solid #00f2fe;
-            box-shadow: inset 0 0 15px rgba(0, 242, 254, 0.4), 0 0 20px rgba(0, 242, 254, 0.5);
-            padding: 12px;
-            border-radius: 14px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 25px;
-            min-height: 52px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(8px);
-        }
 
-        .custom-btn {
-            display: block;
-            width: 100%;
-            padding: 16px 20px;
-            margin-bottom: 18px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #ffffff;
-            text-decoration: none;
-            background: rgba(0, 120, 160, 0.3);
-            border: 2px solid #00f2fe;
-            border-radius: 14px;
-            cursor: pointer;
-            box-shadow: inset 0 0 12px rgba(0, 242, 254, 0.3), 0 0 18px rgba(0, 242, 254, 0.4);
-            transition: all 0.3s ease;
-            text-align: center;
-            backdrop-filter: blur(6px);
-        }
+    if (fwVersion === "6.72") {
+        window.location.replace("672/index.html");
+        return;
+    }
 
-        .custom-btn:hover {
-            transform: translateY(-3px);
-            background: rgba(0, 180, 230, 0.4);
-            box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.6), 0 0 28px rgba(0, 242, 254, 0.8);
-            border-color: #ffffff;
-        }
+    var route = routes[fwVersion];
+    if (!route) {
+        document.addEventListener("DOMContentLoaded", function () {
+            window.setStatusMessage("إصدار النظام غير مدعوم في هذه النسخة: " + fwVersion, "failure");
+        });
+        return;
+    }
 
-        .btn-goldhen {
-            background: linear-gradient(90deg, #6b0028 0%, #b80036 40%, #d97706 100%);
-            border: 2px solid #fbbf24;
-            box-shadow: inset 0 0 15px rgba(251, 191, 36, 0.5), 0 0 22px rgba(217, 119, 6, 0.6);
-        }
+    var appCache = window.applicationCache;
+    if (!appCache) {
+        document.addEventListener("DOMContentLoaded", function () {
+            window.setStatusMessage("تعذر الوصول إلى نظام التخزين المؤقت في متصفح الجهاز.", "failure");
+        });
+        return;
+    }
 
-        .btn-goldhen:hover {
-            background: linear-gradient(90deg, #850032 0%, #d9003f 40%, #f59e0b 100%);
-            border-color: #ffe066;
-            box-shadow: inset 0 0 22px rgba(255, 224, 102, 0.8), 0 0 32px rgba(245, 158, 11, 0.9);
-        }
-
-        .fb-card {
-            display: block;
-            margin-top: 18px;
-            padding: 16px 20px;
-            background: rgba(0, 120, 160, 0.3);
-            border: 2px solid #00f2fe;
-            border-radius: 14px;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1.05rem;
-            font-weight: 600;
-            box-shadow: inset 0 0 12px rgba(0, 242, 254, 0.3), 0 0 18px rgba(0, 242, 254, 0.4);
-            transition: all 0.3s ease;
-            backdrop-filter: blur(6px);
-        }
-
-        .fb-card:hover {
-            transform: translateY(-3px);
-            background: rgba(0, 180, 230, 0.4);
-            box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.6), 0 0 28px rgba(0, 242, 254, 0.8);
-            border-color: #ffffff;
-        }
-
-        #info-card {
-            display: none;
-            margin-top: 25px;
-            background: rgba(0, 45, 98, 0.9);
-            border: 2px solid #00f2fe;
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
-            backdrop-filter: blur(12px);
-            animation: fadeIn 0.4s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .info-phone {
-            font-size: 1.3rem;
-            color: #ff6b81;
-            margin: 0 0 15px 0;
-            font-weight: 700;
-            direction: ltr;
-        }
-
-        .info-address {
-            font-size: 1rem;
-            color: #ffffff;
-            margin: 0 0 20px 0;
-            line-height: 1.6;
-        }
-
-        .close-btn {
-            background: none;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            color: #e2e8f0;
-            padding: 8px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .close-btn:hover {
-            background: #f85149;
-            color: white;
-            border-color: #f85149;
-            box-shadow: 0 0 10px rgba(248, 81, 73, 0.6);
-        }
-    </style>
+    if (appCache.status === 0) {
+        window.location.replace(route.cache);
+    } else if (route.page) {
+        window.location.replace(route.page);
+    } else {
+        loadRoute(route);
+    }
+})();
+</script>
 </head>
 <body>
-
-    <div class="container">
-        <h1 class="logo-text">Bashir PS3/PS4/PS5</h1>
-        <div class="subtitle">مركز بشير لصيانة وتعديل الأجهزة الإلكترونية والرقمية شارع طرابلس الداخلي اجدابيا</div>
-
-        <div id="msgs" class="status-screen">مرحباً بك في موقعي</div>
-
-        <a href="b2/index.html" class="custom-btn btn-goldhen" 
-           onmouseover="updateMsg('اضغط هنا للبدء في تعديل جهازك الآن')" 
-           onmouseout="resetMsg()">
-            تعديل جهازك من سوفت 9.00 الى 13.52
-        </a>
-
-        <a href="ps3/index.html" class="custom-btn"
-           onmouseover="updateMsg('اضغط هنا للدخول إلى PS3 Xploit Flash Writer')"
-           onmouseout="resetMsg()">
-            PS3 Xploit Flash Writer
-        </a>
-
-        <button class="custom-btn" onclick="showInfo()" 
-                onmouseover="updateMsg('اضغط هنا لإظهار رقم هاتف وأوقات عمل بشير')" 
-                onmouseout="resetMsg()">
-            رقم هاتف وعنوان بشير
-        </button>
-
-        <a href="https://www.facebook.com/Bshir2015" target="_blank" rel="noopener noreferrer" class="fb-card"
-           onmouseover="updateMsg('مرحباً بكم في صفحتي الرسمية على فيسبوك')" 
-           onmouseout="resetMsg()">
-            يسعدني انضمامكم ومتابعتكم لصفحتي الرسمية على فيسبوك 
-        </a>
-
-        <div id="info-card">
-            <p class="info-address">العنوان: شارع طرابلس الداخلي - أجدابيا<br>مواعيد العمل: من الساعة 6:00 مساءً حتى 10:00 ليلاً.</p>
-            <p class="info-phone">0924844115 : رقم الهاتف</p>
-            <button class="close-btn" onclick="hideInfo()">إخفاء التفاصيل</button>
-        </div>
-    </div>
-
-    <script>
-        const defaultMsg = "مرحباً بك في موقعي";
-        const msgElement = document.getElementById('msgs');
-
-        function updateMsg(text) {
-            msgElement.innerHTML = text;
-            msgElement.style.color = "#00f2fe";
-        }
-
-        function resetMsg() {
-            msgElement.innerHTML = defaultMsg;
-            msgElement.style.color = "#ffffff";
-        }
-
-        function showInfo() {
-            const infoCard = document.getElementById("info-card");
-            infoCard.style.display = "block";
-            infoCard.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function hideInfo() {
-            document.getElementById("info-card").style.display = "none";
-        }
-    </script>
+<div id="fwBadge" class="fw-badge" aria-live="polite">إصدار النظام المكتشف: <bdi id="fwVersion" dir="ltr">---</bdi></div>
+<footer id="supportedFirmware" dir="rtl" lang="ar">
+    <span class="fw-title">الإصدارات المدعومة:</span>
+    <span class="fw-list" dir="ltr">
+        14.02 &bull; 14.00  &bull; 13.xx &bull; 12.xx &bull; 11.52 &bull; 11.50 &bull; 11.02 &bull; 11.00 &bull; 10.50 &bull; 10.01 &bull; 10.00 &bull; 9.60 &bull; 9.03 &bull; 9.00 &bull; 6.72
+    </span>
+</footer>
+<hr>
+<br>
+<h1 id="msgs" class="msg-progress" aria-live="polite" style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جارٍ تحميل GoldHEN، يُرجى الانتظار</h1>
+<h1 style="margin-top: 43px; font-size: 16px; font-weight: normal; color: #ffffff;">
+  <span style="color: #ffffff;">تعريب وتطوير:</span> <span style="color: #00e1ff;">بشير لصيانة الأجهزة الإلكترونية: أجدابيا - شارع طرابلس الداخلي.</span> - <span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #00e1ff;">Gamer Hack, @_AlAzif, ChendoChap, SiSTR0, Abc</span>
+</h1>
 </body>
 </html>
