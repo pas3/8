@@ -1,0 +1,25 @@
+CACHE MANIFEST
+# Bashir7: integrated Afterglow engine branch; old UI and legacy routes preserved
+
+CACHE:
+index.html
+cacheafterglow.html
+style.css
+img.jpg
+afterglow_engine/LICENSE_WOBKOT.txt
+afterglow_engine/engine.js
+afterglow_engine/host-bridge.js
+afterglow_engine/host.html
+afterglow_engine/src/kernel.js
+afterglow_engine/src/lapse.js
+afterglow_engine/src/main.js
+afterglow_engine/src/misc.js
+afterglow_engine/src/ps4/afterglow.js
+afterglow_engine/src/ps4/impl.js
+afterglow_engine/src/ps4/payload.bin
+afterglow_engine/src/thread.js
+afterglow_engine/src/userland.js
+afterglow_engine/src/worker.js
+
+NETWORK:
+*
