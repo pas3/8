@@ -1,0 +1,35 @@
+CACHE MANIFEST 
+# Bashir Electronic Hybrid Stable nexHEN v1.05 - restored 900 route - 2026-12-10
+
+CACHE: 
+img.jpg
+style.css
+nexHEN-PS4.bin
+index.html
+900/alert.js
+900/config.js
+900/lapse.js
+900/psfree.js
+900/send.js
+900/kpatch/900.elf
+900/kpatch/903.elf
+900/kpatch/950.elf
+900/lapse/900.js
+900/lapse/903.js
+900/lapse/950.js
+900/module/chain.js
+900/module/constants.js
+900/module/int64.js
+900/module/mem.js
+900/module/memtools.js
+900/module/offset.js
+900/module/rw.js
+900/module/utils.js
+900/module/view.js
+900/rop/900.js
+900/rop/950.js
+
+NETWORK: 
+*
+
+# nexHEN-PS4.bin SHA256: d871344be1fee78cf1318d1bf3b056080d3e19114a0626a44f4e63d57c8efd4f

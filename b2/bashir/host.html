@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="../bashir.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Bashir Electronic</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="fwBadge" class="fw-badge" aria-live="polite">إصدار النظام المكتشف: <bdi id="fwVersion" dir="ltr">---</bdi></div>
+<footer id="supportedFirmware" dir="rtl" lang="ar">
+    <span class="fw-title">الإصدارات المدعومة:</span>
+    <span class="fw-list" dir="ltr">
+        14.02–6.72
+    </span>
+</footer>
+<hr>
+<br>
+<h1 id="msgs" class="msg-progress" aria-live="polite" style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جارٍ تحميل nexHEN، يُرجى الانتظار</h1>
+<h1 style="margin-top: 43px; font-size: 16px; font-weight: normal; color: #ffffff;">
+  <span style="color: #ffffff;">تعريب وتطوير:</span> <span style="color: #00e1ff;">بشير لصيانة الأجهزة الإلكترونية: أجدابيا - شارع طرابلس الداخلي.</span> - <span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #00e1ff;">Gamer Hack, @_AlAzif, ChendoChap, SiSTR0, Abc</span>
+</h1>
+
+<div id="afterglow-engine-hooks" hidden aria-hidden="true">
+    <p id="firmware-check"></p>
+    <p id="engine-state"></p>
+    <button id="start-engine" type="button" disabled></button>
+    <button id="back-home" type="button"></button>
+    <p id="liveLog"></p>
+    <pre id="console"></pre>
+</div>
+<script src="host-bridge.js"></script>
+</body>
+</html>

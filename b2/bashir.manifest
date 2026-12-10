@@ -1,0 +1,26 @@
+CACHE MANIFEST
+# Bashir7: integrated Afterglow engine branch; nexHEN v1.05 payload; old UI and legacy routes preserved
+
+CACHE:
+index.html
+cachebashir.html
+style.css
+img.jpg
+bashir/engine.js
+bashir/host-bridge.js
+bashir/host.html
+bashir/src/kernel.js
+bashir/src/lapse.js
+bashir/src/main.js
+bashir/src/misc.js
+bashir/src/ps4/afterglow.js
+bashir/src/ps4/impl.js
+bashir/src/ps4/payload.bin
+bashir/src/thread.js
+bashir/src/userland.js
+bashir/src/worker.js
+
+NETWORK:
+*
+
+# src/ps4/payload.bin (nexHEN v1.05) SHA256: d871344be1fee78cf1318d1bf3b056080d3e19114a0626a44f4e63d57c8efd4f
