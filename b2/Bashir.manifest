@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# Bashir Electronic - supported firmware 9.00 to 14.02 - 2026-12-12
+
+CACHE:
+style.css
+img.jpg
+goldhen_2.4b18.14.bin
+index.html
+cacheBashir.html
+Bashir/main.js
+Bashir/misc.js
+Bashir/userland.js
+Bashir/kernel.js
+Bashir/worker.js
+Bashir/ps4/afterglow.js
+Bashir/ps4/impl.js
+
+NETWORK:
+*

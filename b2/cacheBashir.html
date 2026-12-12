@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="Bashir.manifest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>تثبيت ذاكرة التخزين المؤقت</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>تثبيت ذاكرة التخزين المؤقت</h1>
+  <hr>
+  <h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ بدء تثبيت الملفات...</h1>
+
+<h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ تحميل GoldHEN... يُرجى الانتظار</h1>
+<h1 style="margin-top: 43px; font-size: 16px; font-weight: normal; color: #ffffff;">
+  <span style="color: #ffffff;">تعريب وتطوير:</span> <span style="color: #00e1ff;">بشير لصيانة الأجهزة الإلكترونية والرقمية - أجدابيا، ليبيا، شارع طرابلس الداخلي.</span> - <span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #00e1ff;">ItsJokerZz, Gamer Hack, @_AlAzif, ChendoChap, SiSTR0, Abc</span>
+</h1>
+
+  <script>
+  (function () {
+    'use strict';
+    var messageBox = document.getElementById('msgs');
+    var appCache = window.applicationCache;
+
+    function setStatus(message, state) {
+      messageBox.textContent = message;
+      messageBox.classList.remove('msg-success', 'msg-failure', 'msg-progress');
+      messageBox.classList.add('msg-' + state);
+    }
+
+    function showProgress(event) {
+      var percent = event && event.total > 0
+        ? Math.min(100, Math.round((event.loaded / event.total) * 100))
+        : 0;
+      messageBox.textContent = 'جارٍ تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: ';
+      var value = document.createElement('bdi');
+      value.setAttribute('dir', 'ltr');
+      value.textContent = String(percent) + '%';
+      messageBox.appendChild(value);
+      messageBox.classList.remove('msg-success', 'msg-failure', 'msg-progress');
+      messageBox.classList.add('msg-progress');
+    }
+
+    function showInstalled() {
+      setStatus('اكتمل تثبيت ذاكرة التخزين المؤقت بنجاح ✔', 'success');
+      window.setTimeout(function () {
+        setStatus('يرجى فصل الاتصال بالشبكة، ثم إغلاق المتصفح وإعادة تشغيله.', 'success');
+      }, 1800);
+    }
+
+    if (!appCache) {
+      setStatus('هذا المتصفح لا يتيح ميزة التخزين المؤقت المطلوبة.', 'failure');
+      return;
+    }
+
+    appCache.addEventListener('progress', showProgress, false);
+    appCache.oncached = showInstalled;
+    appCache.onupdateready = showInstalled;
+    appCache.onnoupdate = function () {
+      setStatus('ذاكرة التخزين المؤقت مثبتة ومحدّثة مسبقاً.', 'success');
+    };
+    appCache.onerror = function () {
+      setStatus('تعذّر تثبيت الملفات. تحقق من اتصال الإنترنت والمساحة المتاحة، ثم أعد المحاولة.', 'failure');
+    };
+  })();
+  </script>
+</body>
+</html>
