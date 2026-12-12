@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# Bashir Electronic nexHEN trial cache 9.00-14.02 + independent 6.72 GoldHEN branch - 2026-12-12
+
+CACHE:
+index.html
+cachebashir.html
+style.css
+img.jpg
+nexHEN-PS4.bin
+bashir/main.js
+bashir/misc.js
+bashir/userland.js
+bashir/kernel.js
+bashir/worker.js
+bashir/ps4/impl.js
+bashir/ps4/afterglow.js
+
+NETWORK:
+*
