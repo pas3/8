@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="Bashir.manifest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title> التهيئة والتشغيل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>تثبيت ذاكرة التخزين المؤقت</h1>
+    <hr>
+  <h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ التحقق من ملفات التشغيل...</h1>
+
+  <h1 class="credits" style="margin-top: 43px; font-size: 16px; font-weight: normal; color: #ffffff;">
+    <span style="color: #ffffff;">تعريب وتطوير:</span>
+    <span style="color: #00e1ff;">بشير لصيانة الأجهزة الإلكترونية والرقمية - أجدابيا، شارع طرابلس الداخلي.</span>
+    <span style="color: #ffffff;"> | شكر خاص:</span>
+    <span style="color: #00e1ff;">Gamer Hack, @_AlAzif, ChendoChap, SiSTR0, Abc</span>
+  </h1>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var messageBox = document.getElementById('msgs');
+    var appCache = window.applicationCache;
+    var READY_KEY = 'bashir_cache_ready_v2';
+    var hostStarted = false;
+    var cacheWasInstalledNow = false;
+
+    function setStatus(message, state) {
+      messageBox.textContent = message;
+      messageBox.classList.remove('msg-success', 'msg-failure', 'msg-progress');
+      messageBox.classList.add('msg-' + state);
+    }
+
+    function setCacheReady() {
+      try {
+        window.localStorage.setItem(READY_KEY, '1');
+      } catch (e) {
+        // يعمل التشغيل أيضاً عبر حالة Application Cache عند تعذر التخزين المحلي.
+      }
+    }
+
+    function showProgress(event) {
+      var percent = event && event.total > 0
+        ? Math.max(0, Math.min(100, Math.round((event.loaded / event.total) * 100)))
+        : null;
+
+      messageBox.textContent = percent === null
+        ? 'جارٍ تثبيت ملفات التشغيل دون اتصال بالإنترنت...'
+        : 'جارٍ تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: ';
+
+      if (percent !== null) {
+        var value = document.createElement('bdi');
+        value.setAttribute('dir', 'ltr');
+        value.textContent = String(percent) + '%';
+        messageBox.appendChild(value);
+      }
+
+      messageBox.classList.remove('msg-success', 'msg-failure', 'msg-progress');
+      messageBox.classList.add('msg-progress');
+    }
+
+    function startHost() {
+      if (hostStarted) return;
+      hostStarted = true;
+      setCacheReady();
+      setStatus('اكتملت التهيئة. جارٍ تشغيل GoldHEN...', 'progress');
+
+      var script = document.createElement('script');
+      script.src = 'Bashir/main.js';
+      script.onerror = function () {
+        setStatus('تعذّر تحميل ملفات التشغيل. تحقق من التخزين المؤقت ثم أعد المحاولة.', 'failure');
+      };
+      document.head.appendChild(script);
+    }
+
+    function showFirstInstallComplete() {
+      cacheWasInstalledNow = true;
+      setCacheReady();
+      setStatus('تم تثبيت ذاكرة التخزين المؤقت بنجاح. أغلق المتصفح ثم افتحه مجدداً لتشغيل GoldHEN.', 'success');
+    }
+
+    if (!appCache) {
+      setStatus('هذا المتصفح لا يدعم ميزة التخزين المؤقت المطلوبة.', 'failure');
+      return;
+    }
+
+    appCache.addEventListener('progress', showProgress, false);
+
+    appCache.addEventListener('cached', function () {
+      // أول تثبيت: نؤكد نجاح الكاش ونطلب إعادة فتح المتصفح كما يتطلب PS4.
+      showFirstInstallComplete();
+    }, false);
+
+    appCache.addEventListener('noupdate', function () {
+      startHost();
+    }, false);
+
+    appCache.addEventListener('updateready', function () {
+      try {
+        appCache.swapCache();
+      } catch (e) {}
+      startHost();
+    }, false);
+
+    appCache.addEventListener('error', function () {
+      var saved = false;
+      try {
+        saved = window.localStorage.getItem(READY_KEY) === '1';
+      } catch (e) {}
+
+      // عند انقطاع الإنترنت نستخدم النسخة المخزنة إذا سبق اكتمال تثبيتها.
+      if (saved || appCache.status === 1 || appCache.status === 4) {
+        startHost();
+      } else if (!cacheWasInstalledNow) {
+        setStatus('تعذّر تثبيت الملفات. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.', 'failure');
+      }
+    }, false);
+
+    var wasReady = false;
+    try {
+      wasReady = window.localStorage.getItem(READY_KEY) === '1';
+    } catch (e) {}
+
+    // إذا كانت النسخة مخزنة مسبقاً، شغّلها حتى عند فتح الصفحة دون اتصال.
+    if (wasReady && appCache.status === 1) {
+      startHost();
+    }
+  })();
+  </script>
+</body>
+</html>
