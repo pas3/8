@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="2; url=basher.html">
+
+<title>Bashir Electronic</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    direction: rtl;
+    font-family: Tahoma, Arial, sans-serif;
+    color: #fff;
+
+    /* صورة خلفية المشروع */
+    background-color: #03111d;
+    background-image:
+        linear-gradient(
+            rgba(0, 10, 25, 0.48),
+            rgba(0, 10, 25, 0.62)
+        ),
+        url("bashir.svg");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.welcome {
+    width: 94%;
+    max-width: 900px;
+    padding: 28px 20px;
+    background: rgba(0, 12, 30, 0.58);
+    border: 1px solid rgba(53, 234, 255, 0.55);
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.4),
+                0 0 22px rgba(53,234,255,.15);
+}
+
+h1 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: 900;
+    line-height: 1.8;
+    text-shadow: 0 3px 8px #000;
+}
+
+a {
+    color: #35eaff;
+    font-size: clamp(17px, 2.5vw, 22px);
+    font-weight: 800;
+    text-decoration: none;
+    text-shadow: 0 2px 5px #000;
+}
+
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+</style>
+</head>
+
+<body>
+    <main class="welcome">
+        <h1>بشير لصيانة الأجهزة الإلكترونية والرقمية</h1>
+        <a href="basher.html">شارع طرابلس الداخلي – أجدابيا</a>
+    </main>
+</body>
+</html>
