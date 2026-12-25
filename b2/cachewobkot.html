@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="wobkot.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تثبيت التخزين المؤقت</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function setCacheMessage(message, status) {
+  var el = document.getElementById("msgs");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove("msg-success", "msg-failure", "msg-progress");
+  el.classList.add("msg-" + status);
+}
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));setCacheMessage("تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: " + Percent + "%", "progress");}
+function DisplayCacheProgress(){setCacheMessage("تم تثبيت ذاكرة التخزين المؤقت بنجاح ✔", "success");setTimeout(function(){setCacheMessage("الآن، أغلق متصفحك وأعد فتحه...", "progress");},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){setCacheMessage("خطأ أثناء تثبيت ذاكرة التخزين المؤقت. امسح بيانات المتصفح وأعد فتحه.", "failure");};
+</script>
+<div id="fwBadge" class="fw-badge show" aria-live="polite" style="font-size:19px; color:#ffffff;">
+  <span style="color:#ffffff;">إصدار النظام المكتشف:</span> <bdi id="fwVersion" dir="ltr" style="color:#00e1ff; font-size:21px; font-weight:600;">---</bdi>
+</div>
+<script>
+(function () {
+    var match = (navigator.userAgent || "").match(/PlayStation\s+4[ /]([\d]+(?:\.[\d]+)?)/i);
+    var versionElement = document.getElementById("fwVersion");
+    if (versionElement) versionElement.textContent = match ? match[1] : "Unknown";
+})();
+</script>
+<hr>
+<br>
+<h1 id="msgs" class="msg-progress" aria-live="polite">بدء تثبيت ذاكرة التخزين المؤقت...</h1>
+<footer id="credits">
+  <span style="color: #ffffff;">تصميم وتطوير:</span>
+  <span style="color: #00e1ff;">بشير لصيانة الأجهزة الإلكترونية : أجدابيا ليبيا - شارع طرابلس الداخلي.</span>
+  <span> - </span>
+  <bdi dir="ltr"><span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #00e1ff;">ItsJokerZz, Gamer Hack, AlAzif, ChendoChap</span></bdi>
+</footer>
+</body>
+</html>
