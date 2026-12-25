@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="wobkot.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bashir Electronic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+(function () {
+    var uaFull = navigator.userAgent || "";
+    var match = /PlayStation\s+4[ /]([\d]+(?:\.[\d]+)?)/i.exec(uaFull);
+    var isPS4 = match !== null;
+    var fwVersion = isPS4 ? match[1] : "Unknown";
+    var fwNum = isPS4 ? parseFloat(fwVersion) : NaN;
+
+    function setMessage(message, status) {
+        var messageElement = document.getElementById("msgs");
+        if (!messageElement) return;
+        messageElement.textContent = message;
+        if (messageElement.classList) {
+            messageElement.classList.remove("msg-success", "msg-failure", "msg-progress");
+            messageElement.classList.add("msg-" + (status || "failure"));
+        }
+    }
+
+    function onScriptError() {
+        setMessage("تعذر تحميل ملف التشغيل المحلي. تحقق من تثبيت الكاش ثم أعد فتح المتصفح.", "failure");
+    }
+
+    function loadWobkot() {
+        var script = document.createElement("script");
+        script.src = "wobkot/main.js";
+        script.onerror = onScriptError;
+        script.onload = function () {
+            setTimeout(function () {
+                if (typeof main === "function") main();
+                else onScriptError();
+            }, 100);
+        };
+        document.head.appendChild(script);
+    }
+
+    function detectFirmwareAndStart() {
+        var versionElement = document.getElementById("fwVersion");
+        if (versionElement) versionElement.textContent = fwVersion;
+
+        if (!isPS4) {
+            setMessage("هذه الصفحة مخصصة لأجهزة PS4 المدعومة فقط.", "failure");
+            return;
+        }
+
+        if (fwVersion === "6.72") {
+            window.location.replace("672/index.html");
+            return;
+        }
+
+        if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var appCache = window.applicationCache;
+            var cacheReady = appCache &&
+                (appCache.status === appCache.IDLE || appCache.status === appCache.UPDATEREADY);
+
+            if (!cacheReady) {
+                window.location.replace("cachewobkot.html");
+                return;
+            }
+
+            loadWobkot();
+            return;
+        }
+
+        setMessage("إصدار النظام غير مدعوم في هذه النسخة: " + fwVersion, "failure");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", detectFirmwareAndStart, false);
+    } else {
+        detectFirmwareAndStart();
+    }
+})();
+</script>
+<div id="fwBadge" class="fw-badge show" aria-live="polite" style="font-size:19px; color:#ffffff;">
+  <span style="color:#ffffff;">إصدار النظام المكتشف:</span> <bdi id="fwVersion" dir="ltr" style="color:#00e1ff; font-size:21px; font-weight:600;">---</bdi>
+</div>
+<hr>
+<br>
+<h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ تحميل GoldHEN، يُرجى الانتظار</h1>
+<footer id="credits">
+  <span style="color: #ffffff;">تصميم وتطوير:</span>
+  <span style="color: #00e1ff;">بشير لصيانة الأجهزة الإلكترونية : أجدابيا ليبيا - شارع طرابلس الداخلي.</span>
+  <span> - </span>
+  <bdi dir="ltr"><span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #00e1ff;">ItsJokerZz, Gamer Hack, AlAzif, ChendoChap</span></bdi>
+</footer>
+</body>
+</html>
